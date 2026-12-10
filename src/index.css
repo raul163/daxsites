@@ -1,0 +1,286 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #090b0f;
+    color: #f1f5f9;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  code, pre, .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid #06b6d4;
+    outline-offset: 2px;
+  }
+}
+
+/* daxSites Ultra Motion 10X — GPU-composited animations & microinteractions */
+@keyframes dax-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes dax-ambient-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes dax-beam-sweep {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(240%, 0, 0);
+  }
+}
+
+@keyframes dax-aurora-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(18px, -14px, 0) scale(1.06);
+    opacity: 0.92;
+  }
+}
+
+@keyframes dax-orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes dax-orbit-spin-reverse {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes dax-sheen-pass {
+  0% {
+    transform: translate3d(-130%, 0, 0) skewX(-20deg);
+  }
+  100% {
+    transform: translate3d(240%, 0, 0) skewX(-20deg);
+  }
+}
+
+.dax-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(22, 25, 33, 0.92) 18%,
+    rgba(63, 63, 70, 0.48) 46%,
+    rgba(6, 182, 212, 0.14) 55%,
+    rgba(22, 25, 33, 0.92) 86%
+  );
+  background-size: 200% 100%;
+  animation: dax-shimmer 1.6s linear infinite;
+}
+
+.dax-ambient-float {
+  animation: dax-ambient-float 7s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.dax-aurora-mesh {
+  background:
+    radial-gradient(circle at 22% 24%, rgba(161, 161, 170, 0.11), transparent 52%),
+    radial-gradient(circle at 78% 36%, rgba(6, 182, 212, 0.12), transparent 48%),
+    radial-gradient(circle at 52% 80%, rgba(37, 99, 235, 0.08), transparent 55%);
+  animation: dax-aurora-drift 18s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.dax-neural-orbit {
+  transform-origin: center;
+  animation: dax-orbit-spin 4.2s linear infinite;
+}
+
+.dax-neural-orbit-reverse {
+  transform-origin: center;
+  animation: dax-orbit-spin-reverse 6.4s linear infinite;
+}
+
+.dax-beam-line {
+  position: relative;
+  overflow: hidden;
+}
+
+.dax-beam-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(6, 182, 212, 0.9), rgba(37, 99, 235, 0.95), transparent);
+  animation: dax-beam-sweep 1.35s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Cards: restrained lift, top highlight & spotlight support on fine pointers */
+.dax-card {
+  position: relative;
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dax-card:hover {
+    transform: translate3d(0, -2.5px, 0);
+    border-color: rgba(161, 161, 170, 0.42);
+    box-shadow:
+      0 18px 36px -20px rgba(0, 0, 0, 0.68),
+      inset 0 1px 0 0 rgba(244, 244, 245, 0.1);
+  }
+}
+
+.dax-spotlight-layer {
+  background: radial-gradient(
+    380px circle at var(--dax-mx, 50%) var(--dax-my, 50%),
+    rgba(212, 212, 216, 0.09),
+    rgba(6, 182, 212, 0.06) 44%,
+    transparent 74%
+  );
+  transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Interactive Buttons with Specular Sheen & Tactile Press */
+.dax-btn {
+  position: relative;
+  transition:
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 150ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dax-btn:hover:not(:disabled) {
+    transform: translate3d(0, -1px, 0);
+  }
+}
+
+.dax-btn:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+.dax-btn-primary {
+  overflow: hidden;
+  box-shadow: 0 8px 22px -10px rgba(37, 99, 235, 0.72);
+}
+
+.dax-btn-primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 44%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+  transform: translate3d(-140%, 0, 0) skewX(-20deg);
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dax-btn-primary:hover:not(:disabled) {
+    box-shadow:
+      0 12px 26px -8px rgba(6, 182, 212, 0.48),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.16);
+  }
+  .dax-btn-primary:hover:not(:disabled)::after {
+    animation: dax-sheen-pass 680ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+}
+
+/* Nav link animated underline */
+.dax-nav-link {
+  position: relative;
+}
+
+.dax-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1.5px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #2563eb, #06b6d4);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dax-nav-link:hover::after,
+.dax-nav-link[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+.dax-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.dax-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.dax-scroll::-webkit-scrollbar-thumb {
+  background: rgba(161, 161, 170, 0.28);
+  border-radius: 9999px;
+}
+
+.dax-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(161, 161, 170, 0.48);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .dax-shimmer,
+  .dax-ambient-float,
+  .dax-aurora-mesh,
+  .dax-neural-orbit,
+  .dax-neural-orbit-reverse,
+  .dax-beam-line::after,
+  .dax-btn-primary:hover:not(:disabled)::after {
+    animation: none !important;
+  }
+  .dax-card:hover,
+  .dax-btn:hover:not(:disabled),
+  .dax-btn:active:not(:disabled) {
+    transform: none !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

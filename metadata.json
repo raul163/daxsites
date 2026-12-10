@@ -1,0 +1,6 @@
+{
+  "name": "daxSites",
+  "description": "DAXSites — Plataforma SaaS de inteligência artificial para engenharia de prompts, melhoria de respostas e criação completa de sites com Creator Sites.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

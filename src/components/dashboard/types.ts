@@ -1,0 +1,17 @@
+export type DashboardTab =
+  | 'overview'
+  | 'prompt_enhancer'
+  | 'response_enhancer'
+  | 'prompt_master'
+  | 'prompt_analyzer'
+  | 'pro_workspace'
+  | 'creator_sites'
+  | 'projects'
+  | 'history'
+  | 'library'
+  | 'academy'
+  | 'plan'
+  | 'referrals'
+  | 'support'
+  | 'settings'
+  | 'admin';
